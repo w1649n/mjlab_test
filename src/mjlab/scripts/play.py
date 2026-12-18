@@ -14,6 +14,7 @@ from typing import Literal, Protocol
 
 import torch
 import tyro
+import viser
 
 from mjlab.envs import ManagerBasedRlEnv
 from mjlab.rl import MjlabOnPolicyRunner, RslRlVecEnvWrapper
@@ -37,6 +38,7 @@ from mjlab.viewer.native.keys import (
   KEY_W,
   KEY_X,
 )
+from mjlab.viewer.viser.keyboard import add_keyboard_controls
 from mjlab.viewer.viser.viewer import CheckpointManager, format_time_ago
 
 
@@ -45,6 +47,20 @@ def _parse_wandb_dt(value: str | datetime) -> datetime:
   if isinstance(value, str):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
   return value
+
+
+# (browser key, button name, key code, tooltip) for the Viser keyboard commands.
+_BROWSER_COMMAND_KEYS: tuple[tuple[str, str, int, str], ...] = (
+  ("w", "W", KEY_W, "Forward"),
+  ("s", "S", KEY_S, "Backward"),
+  ("a", "A", KEY_A, "Left"),
+  ("d", "D", KEY_D, "Right"),
+  ("q", "Q", KEY_Q, "Turn left"),
+  ("e", "E", KEY_E, "Turn right"),
+  (" ", "Space", KEY_SPACE, "Zero command"),
+  ("m", "M", KEY_M, "Toggle random/manual commands"),
+  ("r", "R", KEY_R, "Reset"),
+)
 
 
 class _ManualVelocityCommand(Protocol):
@@ -528,10 +544,14 @@ def run_play(task_id: str, cfg: PlayConfig):
   else:
     resolved_viewer = cfg.viewer
 
+  viser_server: viser.ViserServer | None = None
   if resolved_viewer == "native":
     viewer = NativeMujocoViewer(env, policy)
   elif resolved_viewer == "viser":
-    viewer = ViserPlayViewer(env, policy, checkpoint_manager=ckpt_manager)
+    viser_server = viser.ViserServer(label="mjlab")
+    viewer = ViserPlayViewer(
+      env, policy, viser_server=viser_server, checkpoint_manager=ckpt_manager
+    )
   else:
     raise RuntimeError(f"Unsupported viewer backend: {resolved_viewer}")
 
@@ -556,6 +576,21 @@ def run_play(task_id: str, cfg: PlayConfig):
           key, keyboard, viewer.request_callback, viewer.request_reset
         )
 
+      if viser_server is not None:
+        # The same keys in the browser, for the Viser viewer.
+        add_keyboard_controls(
+          viser_server,
+          _BROWSER_COMMAND_KEYS,
+          queue_terminal_key,
+          folder="Keyboard commands",
+          help_markdown=(
+            f"Click the 3D view, then W/S forward/backward, A/D left/right, "
+            f"Q/E yaw ({cfg.terminal_command_step:g} per press), Space zero, "
+            "M random/manual, R reset. Drag with the mouse to move the camera."
+          ),
+        )
+        print("[INFO]: Browser keyboard commands enabled in the Viser page.")
+
       with _TerminalKeyReader(queue_terminal_key) as terminal:
         if terminal.enabled:
           print(
@@ -577,6 +612,8 @@ def run_play(task_id: str, cfg: PlayConfig):
     else:
       viewer.run()
   finally:
+    if viser_server is not None:
+      viser_server.stop()
     env.close()
 
 

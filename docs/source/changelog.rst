@@ -8,6 +8,90 @@ Upcoming version (not yet released)
 Added
 ^^^^^
 
+- Added ``Mjlab-Backflip-SyncAI-G23``, a phase-conditioned backflip for the G23
+  after the Unitree Go2 task of `GO2_backflip
+  <https://github.com/Robot-Nav/GO2_backflip>`_. The actor sees a clock and the
+  onboard sensors; the critic also sees the randomized dynamics. Actions are
+  delayed, slew limited and kept inside the soft joint range, and the joints
+  follow the J60 torque-speed limits. A safety curriculum tightens the joint
+  speed, joint range and body contact limits after the flip has been discovered.
+  The legs tuck in the air, the robot lands in a half squat and then rises back
+  to its standing pose, and the hip abduction joints are kept still.
+
+- Added ``Mjlab-Handstand-Flat-SyncAI-G23``, a two-leg stand for the G23 adapted from
+  `Legged_gym_handstand-for-DeepRobotics-JueYing-Lite3
+  <https://github.com/XiaoBaiBZS/Legged_gym_handstand-for-DeepRobotics-JueYing-Lite3>`_:
+  the robot lifts its front feet and balances on its hind legs with its torso
+  vertical. As the stand becomes reliable, a curriculum pushes the torso harder and
+  adds velocity commands for walking on the hind legs, which play mode takes from
+  the W/A/S/D keys. The lifted legs are kept still apart from balancing.
+  ``Mjlab-Handstand-Front-Flat-SyncAI-G23`` stands on the front legs instead.
+  ``Mjlab-Handstand-Rough-SyncAI-G23`` trains the same stand on slopes (1 to 15
+  degrees) and stairs (1 to 10 cm) whose levels unlock at a 95% success rate.
+  ``scripts/eval_g23_handstand.py`` evaluates a checkpoint under pushes, commands
+  and terrain and records a video.
+
+- Added browser keyboard commands to ``play`` with the Viser viewer: W/A/S/D,
+  Q/E, Space, M and R work in the Viser page as in the terminal, and no longer
+  move the camera.
+
+- Added ``Mjlab-RouteTracking-G7P`` and the G7P conveyor robot (four-wheel swerve
+  drive). The policy adds a bounded correction to the velocity command of a
+  nominal route follower at 20 Hz, so that the robot stays closer to its route. The
+  nominal follower imitates the robot's Nav2 controller: it uses the conveyor
+  version's velocity and acceleration limits, often does not face along the route,
+  slows down and jitters. The policy is not rewarded for driving faster than it.
+
+- Added ``Mjlab-RouteTracking-Obstacles-G7P``, where the policy also drives around
+  static and suddenly appearing obstacles between corridor walls. A rule-based
+  safeguard slows the robot down before contact.
+
+- Added ``Mjlab-RouteTracking-People-G7P``, which adds walking people to the obstacle
+  task. Earlier lidar scans show the policy how they move.
+
+- Added ``scripts/export_g7p_route_policy.py``, which exports a G7P route-tracking
+  checkpoint as ONNX, as numpy arrays and as a JSON description of its observations
+  and actions, for the robot's ROS 2 policy node.
+
+- Added ``Mjlab-Navigation-G7P``, goal navigation set up like
+  `DRL-robot-navigation <https://github.com/reiniscimurs/DRL-robot-navigation>`_:
+  the policy sees 20 lidar sectors, the distance and bearing of a goal and its last
+  velocity command, and drives the G7P with forward speed and yaw rate among round
+  obstacles in a walled arena. Beyond the original, approaching the goal is rewarded
+  and goals start close and move away as the robot reaches them.
+  ``scripts/train_g7p_navigation_td3.py`` trains it with TD3 on parallel environments
+  and ``scripts/play_g7p_navigation_td3.py`` shows or evaluates a checkpoint. The task
+  is also registered for the bundled PPO runner.
+
+- Added ``Mjlab-DrlVo-G7P``, navigation among people set up like
+  `DRL-VO <https://github.com/TempleRAIL/drl_vo_nav>`_ on the route, obstacles and
+  people of ``Mjlab-RouteTracking-People-G7P``. The policy sees the last ten lidar
+  scans as an image, the nearest people's positions and velocities and a sub-goal
+  2 m ahead on the route, and drives the G7P with forward speed, lateral speed and
+  yaw rate, slowly also in reverse. It is rewarded after DRL-VO for arriving, for
+  its progress and with the velocity-obstacle term for driving in a direction that
+  leads into nobody's way. DRL-VO's penalty for being near something is replaced
+  by terms for the G7P's long braking distance: for a speed from which it could
+  not stop 0.1 m short of everything, for passing things faster than the room
+  beside them allows, for moving or swinging its outline towards what is within
+  0.15 m or asking for a twist that does so within 0.1 m, and for being nearer than
+  0.1 m, with rewards for making room again and for getting on while everything is
+  at least 0.1 m away. The narrowest passage leaves 0.2 m on either side of the
+  robot. In training, some episodes start within 0.1 m of an obstacle. A CNN
+  encodes the scans.
+
+- Added ``Mjlab-Docking-G7P``, where the G7P drives from where navigation stops to
+  the docking pose in front of the V plate of a feed-in station. The plate sits at
+  another place along the station's front in every episode, while the docking pose
+  stays in front of the middle of the station. The policy sees the front lidar's ranges and commands (vx, vy, wz).
+  The station is the feed-in table of the G7P simulator; ``mdp.StationCfg`` holds
+  its dimensions.
+
+- The G7P model now has sites for its barcode reader, distance and proximity sensors
+  and side camera, and ``g7p_constants`` lists the sensor poses and the rates of the
+  robot's software. The navigation and route-tracking tasks cast their scans from
+  the robot's two corner lidars and merge them in the base frame, as the robot does.
+
 - Added ``Mjlab-Velocity-Rough-SyncAI-G23-Proprio-History6-J60-StairGoals``, which
   extends the J60 stair task for the heading, 20 cm stair, stopping and motor
   heating goals. Straight forward/backward commands hold their starting heading
@@ -62,6 +146,14 @@ Added
 
 Changed
 ^^^^^^^
+
+- The G7P tasks run the velocity smoother at the robot's 50 Hz instead of once per
+  20 Hz control step. The acceleration limits are unchanged; the commanded speed now
+  changes in two or three smoother steps per control step.
+
+- The G7P tasks simulate with a 1 ms time step, like the G7P simulator, instead of
+  2 ms. The control rate stays 20 Hz. Route-tracking policies trained before this and
+  the scan change saw another scan and should be retrained.
 
 - Set the bundled G23 MPC target body height to 0.32 m and fixed swing
   clearance to 0.06 m for walking and stopping steps.

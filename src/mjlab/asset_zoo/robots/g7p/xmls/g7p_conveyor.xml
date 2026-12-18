@@ -1,0 +1,183 @@
+<!-- G7P conveyor AMR. Generated from g7sim.model.scene_xml(display=True,
+     top=TOP_CONVEYOR), without its scene, cameras and actuators. Actuators are
+     defined in g7p_constants.py. Added here: the masses of "conveyor" and "payload",
+     the priority of the wheel geoms, so that their friction sets the grip, and sites
+     for the sensors that g7sim only draws (barcode reader, distance and proximity
+     sensors, side camera), at the places of its drawings. -->
+<mujoco model="g7p_conveyor">
+  <compiler angle="radian" autolimits="true"/>
+  <default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="0" rgba="0.95 0.35 0.30 0.45"/>
+    </default>
+    <default class="shell">
+      <geom group="1" contype="0" conaffinity="0"/>
+    </default>
+    <default class="module">
+      <geom group="0" contype="0" conaffinity="0"/>
+    </default>
+  </default>
+  <worldbody>
+    <body name="base" pos="0.0 0.0 0">
+      <freejoint name="base"/>
+      <inertial pos="0 0 0.17" mass="86.0" diaginertia="2.1851 2.9018 3.6192"/>
+      <geom name="chassis_col" class="collision" type="box" size="0.275 0.225 0.16" pos="0 0 0.21" friction="0.3 0.005 0.0001"/>
+      <geom name="top_col" class="collision" type="box" size="0.4 0.375 0.2235" pos="0 0 0.5935" friction="0.3 0.005 0.0001"/>
+      <geom name="caster_0_col" class="collision" type="sphere" size="0.0325" pos="0.3600 0.3350 0.0355" priority="1" friction="0.001 0.0001 0.0001"/>
+      <geom name="caster_1_col" class="collision" type="sphere" size="0.0325" pos="0.3600 -0.3350 0.0355" priority="1" friction="0.001 0.0001 0.0001"/>
+      <geom name="caster_2_col" class="collision" type="sphere" size="0.0325" pos="-0.3600 0.3350 0.0355" priority="1" friction="0.001 0.0001 0.0001"/>
+      <geom name="caster_3_col" class="collision" type="sphere" size="0.0325" pos="-0.3600 -0.3350 0.0355" priority="1" friction="0.001 0.0001 0.0001"/>
+      <site name="imu_base" group="4" pos="0.0 -0.2238 0.306"/>
+      <site name="imu_real" group="4" pos="0.0 -0.2238 0.306" quat="0.707107 0.707107 0 0"/>
+      <site name="lidar_front" group="4" pos="0.199 0.15 0.232" quat="0.92388 0 0 0.382683"/>
+      <site name="lidar_rear" group="4" pos="-0.199 -0.15 0.232" quat="0.382683 0 0 -0.92388"/>
+      <!-- x of each site points the way the sensor looks. -->
+      <site name="barcode_reader" group="4" pos="0.2738 0 0.31"/>
+      <site name="distance_sensor_left" group="4" pos="0.402 0.27 0.657"/>
+      <site name="distance_sensor_right" group="4" pos="0.402 -0.27 0.657"/>
+      <site name="proximity_infeed" group="4" pos="0.33 0.335 0.7955" quat="0.707107 0 0 -0.707107"/>
+      <site name="proximity_position" group="4" pos="-0.3 0.335 0.7955" quat="0.707107 0 0 -0.707107"/>
+      <site name="camera_side" group="4" pos="0 -0.2238 0.306" quat="0 0.707107 -0.707107 0"/>
+      <geom class="shell" type="box" size="0.2750 0.2250 0.0300" pos="0 0 0.0700" rgba="0.10 0.10 0.11 1"/>
+      <geom name="chassis" class="shell" type="box" size="0.2670 0.2170 0.0575" pos="0 0 0.1575" rgba="0.80 0.81 0.83 1"/>
+      <geom name="beacon" class="shell" type="box" size="0.2710 0.2210 0.0050" pos="0 0 0.2200" rgba="0.20 0.85 1.00 1"/>
+      <geom class="shell" type="box" size="0.2670 0.2170 0.0035" pos="0 0 0.2285" rgba="0.80 0.81 0.83 1"/>
+      <geom class="shell" type="box" size="0.2600 0.1350 0.0215" pos="0 0 0.2535" rgba="0.07 0.07 0.08 1"/>
+      <geom class="shell" type="box" size="0.1850 0.2100 0.0215" pos="0 0 0.2535" rgba="0.07 0.07 0.08 1"/>
+      <geom class="shell" type="box" size="0.2750 0.2250 0.0475" pos="0 0 0.3225" rgba="0.86 0.87 0.89 1"/>
+      <geom class="shell" type="cylinder" size="0.028 0.003" pos="-0.09 0.2130 0.2535" euler="1.5707963 0 0" rgba="0.95 0.80 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.020 0.012" pos="-0.09 0.2250 0.2535" euler="1.5707963 0 0" rgba="0.85 0.10 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.028 0.003" pos="0.09 -0.2130 0.2535" euler="1.5707963 0 0" rgba="0.95 0.80 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.020 0.012" pos="0.09 -0.2250 0.2535" euler="1.5707963 0 0" rgba="0.85 0.10 0.10 1"/>
+      <geom name="front_bar" class="module" type="box" size="0.008 0.1350 0.002" pos="0.2450 0 0.3720" rgba="1 0.82 0.1 1"/>
+      <geom name="lidar_front_body" class="shell" type="cylinder" size="0.035 0.0195" pos="0.199 0.15 0.2535" rgba="0.22 0.25 0.30 1"/>
+      <geom name="lidar_rear_body" class="shell" type="cylinder" size="0.035 0.0195" pos="-0.199 -0.15 0.2535" rgba="0.22 0.25 0.30 1"/>
+      <geom name="camera_side" class="shell" type="box" size="0.003 0.058 0.012" pos="1.63397e-10 -0.2243 0.306" xyaxes="3.26795e-07 -1 0 -1 -3.26795e-07 6.5359e-07" rgba="0.06 0.06 0.07 1"/>
+      <geom class="shell" type="cylinder" size="0.006 0.0036" pos="-0.0475 -0.2243 0.306" xyaxes="-1 -3.26795e-07 6.5359e-07 -6.5359e-07 -2.1359e-13 -1" rgba="0.30 0.32 0.36 1"/>
+      <geom class="shell" type="cylinder" size="0.006 0.0036" pos="0.0475 -0.2243 0.306" xyaxes="-1 -3.26795e-07 6.5359e-07 -6.5359e-07 -2.1359e-13 -1" rgba="0.30 0.32 0.36 1"/>
+      <geom name="barcode_reader" class="shell" type="box" size="0.0204 0.0215 0.0118" pos="0.2538 0.0 0.31" rgba="0.96 0.80 0.08 1"/>
+      <geom class="shell" type="box" size="0.0015 0.0190 0.0095" pos="0.2748 0.0 0.31" rgba="0.06 0.06 0.07 1"/>
+      <geom class="shell" type="box" size="0.0012 0.0035 0.0050" pos="0.2764 0.0110 0.31" rgba="0.95 0.20 0.15 1"/>
+      <geom class="shell" type="box" size="0.0012 0.0035 0.0050" pos="0.2764 -0.0110 0.31" rgba="0.95 0.20 0.15 1"/>
+      <geom class="shell" type="box" size="0.2450 0.1950 0.1135" pos="0.0000 0.0000 0.4835" rgba="0.93 0.94 0.95 1"/>
+      <geom class="shell" type="box" size="0.2500 0.2000 0.0200" pos="0.0000 0.0000 0.4400" rgba="0.09 0.09 0.10 1"/>
+      <geom name="top_housing" class="shell" type="box" size="0.4000 0.3750 0.0725" pos="0.0000 0.0000 0.6695" rgba="0.93 0.94 0.95 1"/>
+      <geom class="shell" type="box" size="0.3700 0.3250 0.0025" pos="0.0000 0.0000 0.7445" rgba="0.62 0.64 0.67 1"/>
+      <geom class="shell" type="box" size="0.4000 0.0180 0.0375" pos="0.0000 0.3570 0.7795" rgba="0.93 0.94 0.95 1"/>
+      <geom class="shell" type="box" size="0.4000 0.0180 0.0375" pos="0.0000 -0.3570 0.7795" rgba="0.93 0.94 0.95 1"/>
+      <geom class="shell" type="box" size="0.0180 0.3750 0.0375" pos="-0.3820 0.0000 0.7795" rgba="0.93 0.94 0.95 1"/>
+      <geom name="top_front_bar" class="shell" type="box" size="0.0040 0.2063 0.0040" pos="0.3960 0.0000 0.7410" rgba="1 0.82 0.1 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0675" pos="-0.3000 0.2715 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0518" pos="-0.3000 -0.2872 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0675" pos="-0.1800 0.2715 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0518" pos="-0.1800 -0.2872 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0675" pos="-0.0600 0.2715 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0518" pos="-0.0600 -0.2872 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0675" pos="0.0600 0.2715 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0518" pos="0.0600 -0.2872 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0675" pos="0.1800 0.2715 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0518" pos="0.1800 -0.2872 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0675" pos="0.3000 0.2715 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.0518" pos="0.3000 -0.2872 0.7616" euler="1.5707963 0 0" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0254 0.3530" pos="-0.3250 0.0000 0.6870" euler="1.5707963 0 0" rgba="0.16 0.16 0.17 1"/>
+      <geom class="shell" type="box" size="0.0080 0.0250 0.0200" pos="0.4020 0.2700 0.6570" rgba="0.10 0.55 0.45 1"/>
+      <geom class="shell" type="box" size="0.0080 0.0250 0.0200" pos="0.4020 -0.2700 0.6570" rgba="0.10 0.55 0.45 1"/>
+      <geom class="shell" type="box" size="0.0120 0.0040 0.0135" pos="0.3300 0.3350 0.7955" rgba="0.85 0.15 0.12 1"/>
+      <geom class="shell" type="box" size="0.0120 0.0040 0.0135" pos="-0.3000 0.3350 0.7955" rgba="0.85 0.15 0.12 1"/>
+      <geom class="shell" type="cylinder" size="0.030 0.004" pos="-0.4020 -0.20 0.6770" euler="0 1.5707963 0" rgba="0.95 0.80 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.020 0.014" pos="-0.4120 -0.20 0.6770" euler="0 1.5707963 0" rgba="0.85 0.10 0.10 1"/>
+      <geom class="shell" type="box" size="0.0350 0.0700 0.0250" pos="-0.3700 0.1200 0.6270" rgba="0.55 0.75 0.85 1"/>
+      <geom class="shell" type="box" size="0.1300 0.0030 0.0060" pos="0.1600 0.3760 0.6880" rgba="0.20 0.85 1.00 1"/>
+      <geom class="shell" type="box" size="0.1300 0.0030 0.0060" pos="0.1600 -0.3760 0.6880" rgba="0.20 0.85 1.00 1"/>
+      <geom class="shell" type="capsule" size="0.016" fromto="0.2050 0.1650 0.085 0.3600 0.3350 0.085" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.045 0.008" pos="0.3600 0.3350 0.100" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0325 0.0120" pos="0.3600 0.3350 0.0355" euler="1.5707963 0 0" rgba="0.25 0.26 0.28 1"/>
+      <geom class="shell" type="capsule" size="0.016" fromto="0.2050 -0.1650 0.085 0.3600 -0.3350 0.085" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.045 0.008" pos="0.3600 -0.3350 0.100" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0325 0.0120" pos="0.3600 -0.3350 0.0355" euler="1.5707963 0 0" rgba="0.25 0.26 0.28 1"/>
+      <geom class="shell" type="capsule" size="0.016" fromto="-0.2050 0.1650 0.085 -0.3600 0.3350 0.085" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.045 0.008" pos="-0.3600 0.3350 0.100" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0325 0.0120" pos="-0.3600 0.3350 0.0355" euler="1.5707963 0 0" rgba="0.25 0.26 0.28 1"/>
+      <geom class="shell" type="capsule" size="0.016" fromto="-0.2050 -0.1650 0.085 -0.3600 -0.3350 0.085" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.045 0.008" pos="-0.3600 -0.3350 0.100" rgba="0.09 0.09 0.10 1"/>
+      <geom class="shell" type="cylinder" size="0.0325 0.0120" pos="-0.3600 -0.3350 0.0355" euler="1.5707963 0 0" rgba="0.25 0.26 0.28 1"/>
+      <body name="steer_fl" pos="0.186 0.1194 0.067">
+        <joint name="steer_fl" type="hinge" axis="0 0 1" armature="0.01" damping="0.2" frictionloss="0.8"/>
+        <inertial pos="0 0 0.05" mass="1.5" diaginertia="0.004 0.004 0.002"/>
+        <geom class="module" type="cylinder" size="0.012 0.1365" pos="0 0 0.1665" rgba="0.25 0.27 0.3 1"/>
+        <geom name="ring_fl" class="module" type="cylinder" size="0.062 0.003" pos="0 0 0.3070" rgba="0.2 0.8 0.3 1"/>
+        <geom name="cap_fl" class="module" type="cylinder" size="0.044 0.004" pos="0 0 0.3130" rgba="0.2 0.8 0.3 1"/>
+        <geom class="module" type="box" size="0.036 0.007 0.003" pos="0.026 0 0.3190" rgba="0.08 0.08 0.08 1"/>
+        <body name="wheel_fl" pos="0 0.0 0">
+          <joint name="wheel_fl" type="hinge" axis="0 1 0" armature="0.02" damping="0.01" frictionloss="0.6"/>
+          <inertial pos="0 0 0" mass="2.0" diaginertia="0.0035912 0.0035912 0.0035912"/>
+          <geom name="wheel_fl_col" class="collision" type="sphere" size="0.067" priority="1" friction="1.0 0.005 0.0001"/>
+          <geom name="wheel_fl" class="module" type="cylinder" size="0.067 0.0250" euler="1.5707963 0 0" rgba="0.2 0.8 0.3 1"/>
+          <geom class="module" type="cylinder" size="0.0369 0.0265" euler="1.5707963 0 0" rgba="0.12 0.12 0.13 1"/>
+          <geom class="module" type="box" size="0.0603 0.0275 0.006" rgba="0.1 0.1 0.1 1"/>
+        </body>
+      </body>
+      <body name="steer_rl" pos="-0.186 0.1194 0.067">
+        <joint name="steer_rl" type="hinge" axis="0 0 1" armature="0.01" damping="0.2" frictionloss="0.8"/>
+        <inertial pos="0 0 0.05" mass="1.5" diaginertia="0.004 0.004 0.002"/>
+        <geom class="module" type="cylinder" size="0.012 0.1365" pos="0 0 0.1665" rgba="0.25 0.27 0.3 1"/>
+        <geom name="ring_rl" class="module" type="cylinder" size="0.062 0.003" pos="0 0 0.3070" rgba="0.2 0.8 0.3 1"/>
+        <geom name="cap_rl" class="module" type="cylinder" size="0.044 0.004" pos="0 0 0.3130" rgba="0.2 0.8 0.3 1"/>
+        <geom class="module" type="box" size="0.036 0.007 0.003" pos="0.026 0 0.3190" rgba="0.08 0.08 0.08 1"/>
+        <body name="wheel_rl" pos="0 0.0 0">
+          <joint name="wheel_rl" type="hinge" axis="0 1 0" armature="0.02" damping="0.01" frictionloss="0.6"/>
+          <inertial pos="0 0 0" mass="2.0" diaginertia="0.0035912 0.0035912 0.0035912"/>
+          <geom name="wheel_rl_col" class="collision" type="sphere" size="0.067" priority="1" friction="1.0 0.005 0.0001"/>
+          <geom name="wheel_rl" class="module" type="cylinder" size="0.067 0.0250" euler="1.5707963 0 0" rgba="0.2 0.8 0.3 1"/>
+          <geom class="module" type="cylinder" size="0.0369 0.0265" euler="1.5707963 0 0" rgba="0.12 0.12 0.13 1"/>
+          <geom class="module" type="box" size="0.0603 0.0275 0.006" rgba="0.1 0.1 0.1 1"/>
+        </body>
+      </body>
+      <body name="steer_fr" pos="0.186 -0.1194 0.067">
+        <joint name="steer_fr" type="hinge" axis="0 0 1" armature="0.01" damping="0.2" frictionloss="0.8"/>
+        <inertial pos="0 0 0.05" mass="1.5" diaginertia="0.004 0.004 0.002"/>
+        <geom class="module" type="cylinder" size="0.012 0.1365" pos="0 0 0.1665" rgba="0.25 0.27 0.3 1"/>
+        <geom name="ring_fr" class="module" type="cylinder" size="0.062 0.003" pos="0 0 0.3070" rgba="0.2 0.8 0.3 1"/>
+        <geom name="cap_fr" class="module" type="cylinder" size="0.044 0.004" pos="0 0 0.3130" rgba="0.2 0.8 0.3 1"/>
+        <geom class="module" type="box" size="0.036 0.007 0.003" pos="0.026 0 0.3190" rgba="0.08 0.08 0.08 1"/>
+        <body name="wheel_fr" pos="0 0.0 0">
+          <joint name="wheel_fr" type="hinge" axis="0 1 0" armature="0.02" damping="0.01" frictionloss="0.6"/>
+          <inertial pos="0 0 0" mass="2.0" diaginertia="0.0035912 0.0035912 0.0035912"/>
+          <geom name="wheel_fr_col" class="collision" type="sphere" size="0.067" priority="1" friction="1.0 0.005 0.0001"/>
+          <geom name="wheel_fr" class="module" type="cylinder" size="0.067 0.0250" euler="1.5707963 0 0" rgba="0.2 0.8 0.3 1"/>
+          <geom class="module" type="cylinder" size="0.0369 0.0265" euler="1.5707963 0 0" rgba="0.12 0.12 0.13 1"/>
+          <geom class="module" type="box" size="0.0603 0.0275 0.006" rgba="0.1 0.1 0.1 1"/>
+        </body>
+      </body>
+      <body name="steer_rr" pos="-0.186 -0.1194 0.067">
+        <joint name="steer_rr" type="hinge" axis="0 0 1" armature="0.01" damping="0.2" frictionloss="0.8"/>
+        <inertial pos="0 0 0.05" mass="1.5" diaginertia="0.004 0.004 0.002"/>
+        <geom class="module" type="cylinder" size="0.012 0.1365" pos="0 0 0.1665" rgba="0.25 0.27 0.3 1"/>
+        <geom name="ring_rr" class="module" type="cylinder" size="0.062 0.003" pos="0 0 0.3070" rgba="0.2 0.8 0.3 1"/>
+        <geom name="cap_rr" class="module" type="cylinder" size="0.044 0.004" pos="0 0 0.3130" rgba="0.2 0.8 0.3 1"/>
+        <geom class="module" type="box" size="0.036 0.007 0.003" pos="0.026 0 0.3190" rgba="0.08 0.08 0.08 1"/>
+        <body name="wheel_rr" pos="0 0.0 0">
+          <joint name="wheel_rr" type="hinge" axis="0 1 0" armature="0.02" damping="0.01" frictionloss="0.6"/>
+          <inertial pos="0 0 0" mass="2.0" diaginertia="0.0035912 0.0035912 0.0035912"/>
+          <geom name="wheel_rr_col" class="collision" type="sphere" size="0.067" priority="1" friction="1.0 0.005 0.0001"/>
+          <geom name="wheel_rr" class="module" type="cylinder" size="0.067 0.0250" euler="1.5707963 0 0" rgba="0.2 0.8 0.3 1"/>
+          <geom class="module" type="cylinder" size="0.0369 0.0265" euler="1.5707963 0 0" rgba="0.12 0.12 0.13 1"/>
+          <geom class="module" type="box" size="0.0603 0.0275 0.006" rgba="0.1 0.1 0.1 1"/>
+        </body>
+      </body>
+      <!-- Conveyor top module. ESTIMATE: the proposal lists its weight as TBD. -->
+      <body name="conveyor" pos="0 0 0.65">
+        <inertial pos="0 0 0" mass="40" diaginertia="2.036 2.295 4.008"/>
+      </body>
+      <!-- Rack and its load, standing on the 0.787 m deck. The mass is randomized. -->
+      <body name="payload" pos="0 0 1.052">
+        <inertial pos="0 0 0" mass="40" diaginertia="2.136 2.570 2.833"/>
+        <geom name="payload_visual" class="shell" type="box" size="0.35 0.3 0.265" rgba="0.7 0.75 0.8 0.35"/>
+      </body>
+    </body>
+  </worldbody>
+  <sensor>
+    <gyro name="gyro_base" site="imu_base"/>
+    <accelerometer name="acc_base" site="imu_base"/>
+  </sensor>
+</mujoco>
